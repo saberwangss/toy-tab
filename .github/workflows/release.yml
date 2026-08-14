@@ -1,0 +1,43 @@
+name: Release
+
+# 打 tag（如 v0.1.0）时触发发布构建
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build extension
+        run: pnpm build
+
+      # 私钥以 base64 编码存放在仓库 Secrets（EXTENSION_PRIVATE_KEY），此处还原
+      - name: Restore signing key
+        run: |
+          mkdir -p keys
+          echo "${{ secrets.EXTENSION_PRIVATE_KEY }}" | base64 -d > keys/toy-tab.key.pem
+
+      - name: Pack signed CRX
+        run: pnpm crx
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: toy-tab-${{ github.ref_name }}
+          path: |
+            .output/toy-tab.crx
+            .output/*.zip

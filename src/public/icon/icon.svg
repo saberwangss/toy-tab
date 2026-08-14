@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- 平色蓝底 -->
+  <rect width="128" height="128" rx="26" fill="#2f66f0"/>
+
+  <!-- 后片标签卡（半透明，左上露出） -->
+  <rect x="30" y="24" width="62" height="58" rx="10" fill="#ffffff" opacity="0.45"/>
+
+  <!-- 前片标签卡（白色主体） -->
+  <rect x="38" y="34" width="62" height="60" rx="10" fill="#ffffff"/>
+
+  <!-- 前片地址栏提示点（蓝） -->
+  <circle cx="52" cy="48" r="4" fill="#2f66f0"/>
+</svg>

@@ -1,0 +1,262 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* 深色皮肤声明：原生控件（select/scrollbar）和 UA 默认样式使用深色调色板，
+     这是 select 选项文字在暗色主题下变暗的根因——加上 color-scheme: dark 即修复 */
+  color-scheme: dark;
+
+  /* ===== 布局栅格 ===== */
+  --layout-max-width: 90%;                               /* 内容区最大宽度 */
+  --layout-side-margin: 5%;                              /* 两侧留白 */
+  --content-width: calc(100% - var(--layout-side-margin) * 2); /* 内容区宽度 */
+  --grid-columns: 24;                                    /* 24 列栅格 */
+  --grid-gap: clamp(16px, 1.2vw, 32px);                  /* 栅格间距 */
+
+  /* ===== 间距尺度（clamp 视口响应） ===== */
+  --space-1: clamp(4px, 0.4vw, 12px);
+  --space-2: clamp(8px, 0.8vw, 20px);
+  --space-3: clamp(12px, 1.2vw, 28px);
+  --space-4: clamp(16px, 1.6vw, 40px);
+  --space-5: clamp(24px, 2.4vw, 56px);
+  --space-6: clamp(32px, 3.2vw, 72px);
+
+  /* 全局间距语义 */
+  --gap-global: var(--space-4);
+  --padding-global: var(--space-5);
+  --margin-section: var(--space-6);
+
+  /* ===== 字阶（模块化缩放） ===== */
+  --font-scale-ratio: 1.25;
+  --font-size-xs: 0.8125rem;   /* 13px */
+  --font-size-sm: 0.9375rem;   /* 15px */
+  --font-size-base: 1rem;      /* 16px */
+  --font-size-lg: calc(var(--font-size-base) * var(--font-scale-ratio));
+  --font-size-xl: calc(var(--font-size-lg) * var(--font-scale-ratio));
+  --font-size-2xl: calc(var(--font-size-xl) * var(--font-scale-ratio));
+  --font-size-3xl: calc(var(--font-size-2xl) * var(--font-scale-ratio));
+
+  /* ===== 圆角 ===== */
+  --radius-base: 0.5rem;
+  --radius-scale: 1.25;
+  --radius-sm: calc(var(--radius-base) / var(--radius-scale));
+  --radius-md: var(--radius-base);
+  --radius-lg: calc(var(--radius-base) * var(--radius-scale));
+  --radius-xl: calc(var(--radius-base) * var(--radius-scale) * var(--radius-scale));
+  --radius: var(--radius-base); /* 兼容别名 */
+
+  /* ===== 阴影 ===== */
+  --shadow-blur-base: 8px;
+  --shadow-offset-y: 2px;
+  --shadow-color: rgb(0 0 0 / 0.6);
+  --shadow-sm: 0 var(--shadow-offset-y) calc(var(--shadow-blur-base) / 2) var(--shadow-color);
+  --shadow-md: 0 var(--shadow-offset-y) var(--shadow-blur-base) var(--shadow-color);
+  --shadow-lg: 0 calc(var(--shadow-offset-y) * 2) calc(var(--shadow-blur-base) * 2) var(--shadow-color);
+
+  /* ===== 主题颜色（深色默认） ===== */
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.7 0.16 240);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.7 0.16 240);
+  --chart-1: oklch(0.7 0.16 240);
+  --chart-2: oklch(0.6 0.15 180);
+  --chart-3: oklch(0.65 0.15 90);
+  --chart-4: oklch(0.62 0.14 320);
+  --chart-5: oklch(0.62 0.14 30);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.7 0.16 240);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.7 0.16 240);
+
+  /* 工作台顶光氛围（仅 .workbench 使用） */
+  --workbench-glow: oklch(0.4 0.09 255 / 0.18);
+}
+
+.light {
+  /* 浅色皮肤声明 */
+  color-scheme: light;
+  /* 浅色主题：更淡的阴影 */
+  --shadow-color: rgb(0 0 0 / 0.1);
+
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.55 0.16 240);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.55 0.16 240);
+  --chart-1: oklch(0.55 0.2 260);
+  --chart-2: oklch(0.5 0.15 180);
+  --chart-3: oklch(0.55 0.15 90);
+  --chart-4: oklch(0.52 0.14 320);
+  --chart-5: oklch(0.52 0.14 30);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.55 0.2 260);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.55 0.16 240);
+}
+
+/* ===== 4K 工作台放大（管理页专用；popup 是独立文档、不挂此 class，保持紧凑） =====
+   Tailwind v4 工具类均引用这些变量（p-* 与 size-* 用 var(--spacing)、text-* 用 var(--font-size-*)、
+   rounded-* 用 var(--radius-*)、shadow-* 用 var(--shadow-*)），作用域覆盖即可整体放大。 */
+.workbench {
+  /* 全局样式缩放系数（运行时由「样式调整」面板写入 body 内联样式，覆盖全页含弹窗） */
+  --workbench-font-scale: 1;
+  --workbench-spacing-scale: 1;
+  --workbench-radius-scale: 1;
+  --workbench-shadow-scale: 1;
+
+  --spacing: calc(0.3125rem * var(--workbench-spacing-scale)); /* 5px 基准 → 间距/尺寸 */
+  --font-size-xs: calc(0.875rem * var(--workbench-font-scale));       /* 14px */
+  --font-size-sm: calc(1rem * var(--workbench-font-scale));           /* 16px */
+  --font-size-base: calc(1.125rem * var(--workbench-font-scale));     /* 18px */
+  --font-size-lg: calc(1.375rem * var(--workbench-font-scale));       /* 22px */
+  --font-size-xl: calc(1.75rem * var(--workbench-font-scale));        /* 28px */
+  --font-size-2xl: calc(2.25rem * var(--workbench-font-scale));       /* 36px */
+  --font-size-3xl: calc(2.875rem * var(--workbench-font-scale));      /* 46px */
+
+  /* 注意：工具类直接引用 --radius-* / --shadow-*（而非 --radius-base / --shadow-blur-base）。
+     :root 里的派生值已在定义处用默认值算成具体值并继承，改基准变量无效，
+     所以这里必须直接覆盖最终被引用的变量。 */
+  --radius-sm: calc(0.6rem * var(--workbench-radius-scale));
+  --radius-md: calc(0.75rem * var(--workbench-radius-scale));
+  --radius-lg: calc(0.9375rem * var(--workbench-radius-scale));
+  --radius-xl: calc(1.171875rem * var(--workbench-radius-scale));
+  --radius-2xl: calc(1rem * var(--workbench-radius-scale));
+  --radius-3xl: calc(1.5rem * var(--workbench-radius-scale));
+  --shadow-sm: 0 calc(3px * var(--workbench-shadow-scale)) calc(8px * var(--workbench-shadow-scale)) var(--shadow-color);
+  --shadow-md: 0 calc(3px * var(--workbench-shadow-scale)) calc(16px * var(--workbench-shadow-scale)) var(--shadow-color);
+  --shadow-lg: 0 calc(6px * var(--workbench-shadow-scale)) calc(32px * var(--workbench-shadow-scale)) var(--shadow-color);
+  --layout-max-width: 94%;
+
+  /* 顶部蓝色氛围光，营造纵深（浅色下由 .light 的 --workbench-glow 覆盖） */
+  background-image: radial-gradient(1100px 520px at 78% -12%, var(--workbench-glow), transparent 62%);
+}
+
+.light {
+  --workbench-glow: oklch(0.45 0.1 255 / 0.14);
+}
+
+@theme inline {
+  /* 颜色 */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* 圆角 */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  /* 阴影 */
+  --shadow: var(--shadow-sm);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  /* 字阶（行高用无单位比例，随字号缩放；4K 工作台放大字号后行高自动跟上） */
+  --text-xs: var(--font-size-xs);
+  --text-xs--line-height: 1.4;
+  --text-sm: var(--font-size-sm);
+  --text-sm--line-height: 1.5;
+  --text-base: var(--font-size-base);
+  --text-base--line-height: 1.5;
+  --text-lg: var(--font-size-lg);
+  --text-lg--line-height: 1.45;
+  --text-xl: var(--font-size-xl);
+  --text-xl--line-height: 1.4;
+  --text-2xl: var(--font-size-2xl);
+  --text-2xl--line-height: 1.3;
+  --text-3xl: var(--font-size-3xl);
+  --text-3xl--line-height: 1.25;
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family:
+      -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+      'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  }
+  /* 原生 select 选项：覆盖 UA 默认的浅底深字，否则在暗色主题下不可读 */
+  select option {
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+  }
+}
+
+/* 微软雅黑：用于大号粗体数字/标题的显式指定 */
+.font-yahei {
+  font-family: 'Microsoft YaHei', 'Microsoft YaHei UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+}
