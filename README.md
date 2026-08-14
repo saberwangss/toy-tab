@@ -31,8 +31,9 @@ manifest 中配置了固定的 `key`（RSA 公钥），因此 dev 构建（`.out
 
 `ecindlcbkhepllhabcbggpmkcckcedfe`
 
-- 公钥：`keys/toy-tab.pub.pem`（已提交，配置在 `wxt.config.ts`）
-- 私钥：`keys/toy-tab.key.pem`（**已 gitignore，勿提交**，丢失不影响 ID，但请妥善保管）
+- 公钥：`keys/toy-tab.pub.pem`（已提交；manifest 中的 `key` 即由它推导，目前以 base64 内联在 `wxt.config.ts`）
+- 私钥：`keys/toy-tab.key.pem`（已被 `.gitignore` 忽略，不会进入版本库）
+  - 用于 `pnpm crx` 对 CRX 进行签名（自托管分发所需）。**务必在本地妥善保管**——一旦丢失将无法继续生成签名 CRX，需重新生成密钥对（届时扩展 ID 也会随之改变）。
 - 若更换密钥，扩展 ID 会改变。
 
 ## 项目结构
@@ -40,7 +41,7 @@ manifest 中配置了固定的 `key`（RSA 公钥），因此 dev 构建（`.out
 ```
 src/
 ├── components/ui/   # shadcn 组件
-├── entrypoints/     # WXT 入口（background / popup / global.css）
-├── lib/             # 工具函数（cn 等）
+├── entrypoints/     # WXT 入口（background / popup / management / global.css）
+├── lib/             # 数据模型、存储与业务工具函数
 └── public/          # 静态资源（图标等）
 ```
