@@ -2,7 +2,7 @@
   "name": "toy-tab",
   "description": "浏览器 Tab 管理拓展",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "packageManager": "pnpm@11.1.2",
   "type": "module",
   "scripts": {
